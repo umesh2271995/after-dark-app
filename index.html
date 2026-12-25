@@ -30,6 +30,7 @@ main{flex:1;display:flex;flex-direction:column;gap:15px}
 .level{border:1px solid #55303d;border-radius:13px;background:#160c12;color:var(--gold);padding:11px 3px;font-size:12px}
 .level.active{background:linear-gradient(145deg,#e5c47f,#b47c3d);color:#1a0b10;border-color:#f0d69b;font-weight:800}
 .level small{display:block;font-size:9px;margin-top:4px;opacity:.85}
+.gameboard{background:linear-gradient(145deg,#24101a,#10090e);border:1px solid #704052;border-radius:20px;padding:15px;box-shadow:inset 0 0 25px #0006}.boardtop{display:flex;align-items:center;justify-content:space-between;gap:10px}.dicebox{display:flex;align-items:center;gap:12px}.die{width:54px;height:54px;border-radius:14px;background:linear-gradient(145deg,#fff0c8,#c58c49);color:#291019;display:grid;place-items:center;font-size:30px;font-weight:900;box-shadow:0 5px 0 #7c4a31,0 8px 18px #0008;transform:rotate(-5deg)}.die.rolling{animation:shake .55s ease}.rollbtn{width:auto;padding:12px 17px}.track{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}.tile{min-height:44px;border:1px solid #684052;border-radius:10px;background:#1a0d14;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#d8c3ca;font-size:9px;text-align:center;padding:5px 2px}.tile b{font-size:15px;color:var(--gold2)}.tile.current{background:linear-gradient(145deg,#e7c57e,#bd8047);color:#251018;border-color:#ffe3a0;box-shadow:0 0 15px #d9b36a66}.tile.current b{color:#251018}.boardhint{font-size:10px;color:#bda8af;margin-top:10px;line-height:1.4}@keyframes shake{0%,100%{transform:rotate(-5deg) scale(1)}25%{transform:rotate(18deg) scale(1.12)}50%{transform:rotate(-20deg) scale(1.12)}75%{transform:rotate(12deg) scale(1.08)}}
 .card{min-height:255px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;background:linear-gradient(150deg,#451629,#1b0d14 65%,#10090e);border:1px solid #9b5b55;border-radius:22px;box-shadow:inset 0 0 38px #0005,0 12px 32px #0008}
 .card .meta{font-size:9px;letter-spacing:2px;color:var(--gold2);font-weight:800}
 .card h2{font:26px Georgia,serif;margin:20px 0 13px;color:#fff}
@@ -73,6 +74,11 @@ textarea.field{min-height:90px;resize:vertical}
       <div style="text-align:right"><div class="eyebrow">COMPLETED</div><div class="counter" id="doneCount">0</div></div>
     </div>
   </section>
+  <section class="gameboard">
+    <div class="boardtop"><div><div class="section-title" style="margin:0 0 5px">ROLL THE DICE</div><div class="small">Move along your After Dark path</div></div><div class="dicebox"><div class="die" id="die">⚄</div><button class="btn rollbtn" id="rollBtn">🎲 ROLL</button></div></div>
+    <div class="track" id="track"><div class="tile current"><b>1</b>FLIRT</div><div class="tile"><b>2</b>SMILE</div><div class="tile"><b>3</b>KISS</div><div class="tile"><b>4</b>TEASE</div><div class="tile"><b>5</b>TOUCH</div><div class="tile"><b>6</b>WILD</div><div class="tile"><b>7</b>PASSION</div><div class="tile"><b>8</b>WHISPER</div><div class="tile"><b>9</b>CHOOSE</div><div class="tile"><b>10</b>AFTER</div><div class="tile"><b>11</b>DARE</div><div class="tile"><b>12</b>FINISH</div></div>
+    <div class="boardhint" id="boardHint">Roll to move. Landing on a space draws a matching challenge. You can always pass.</div>
+  </section>
   <section class="panel">
     <div class="row"><div class="section-title">CHOOSE YOUR INTENSITY</div><div class="eyebrow" id="levelLabel" style="color:var(--gold)">FLIRT</div></div>
     <div class="levels" id="levels">
@@ -87,7 +93,7 @@ textarea.field{min-height:90px;resize:vertical}
     <div class="placeholder">
       <div class="flame">✦</div><h2>Make the evening yours.</h2>
       <p>Take turns drawing a card. Keep communicating, move at your own pace, and make every step a mutual yes.</p>
-      <button class="btn" id="drawBtn">DRAW A CHALLENGE</button>
+      <button class="btn" id="drawBtn">🎲 ROLL DICE & DRAW</button>
     </div>
   </section>
   <div id="actionArea" class="actions hidden">
@@ -135,27 +141,31 @@ textarea.field{min-height:90px;resize:vertical}
 <div id="toast" class="toast hidden"></div>
 <script>
 const builtIn = [
-{title:"The first spark",prompt:"Take turns giving each other one sincere compliment. Make it specific.",level:1,category:"Connection"},
-{title:"A favourite memory",prompt:"Describe a moment together that still gives you butterflies.",level:1,category:"Conversation"},
-{title:"Slow dance",prompt:"Choose a song and share a slow dance, with or without talking.",level:1,category:"Romance"},
-{title:"A little anticipation",prompt:"Whisper one romantic thing you would love to do together on a future date.",level:2,category:"Flirt"},
-{title:"A thoughtful kiss",prompt:"Share a kiss for as long as feels comfortable to both of you. Either person can pause or stop.",level:2,category:"Affection"},
-{title:"Relax and unwind",prompt:"Offer your partner a gentle shoulder or hand massage. Ask what pressure feels good.",level:2,category:"Touch"},
-{title:"Set the mood",prompt:"Each choose one song, lighting choice or atmosphere detail for a private date-night moment.",level:3,category:"Atmosphere"},
-{title:"Guided affection",prompt:"Take turns describing the kind of affectionate touch you enjoy. Only try what you both actively want.",level:3,category:"Communication"},
-{title:"A shared fantasy",prompt:"Share a fictional romantic scenario you would both feel comfortable exploring. No pressure to act it out.",level:3,category:"Imagination"},
-{title:"Create your scene",prompt:"Together create a private, romantic setting. Agree on what is welcome before taking things further.",level:4,category:"Adventure"},
-{title:"Your mutual yes",prompt:"Each name one new experience you might enjoy exploring together. Decide together whether either belongs on your yes-list.",level:4,category:"Exploration"},
-{title:"The pause-and-check",prompt:"Pause and ask: “What feels good? What would you like more or less of?” Continue only if both are enthusiastic.",level:4,category:"Connection"}
+{title:"The eye-contact challenge",prompt:"Sit close, hold eye contact for 30 seconds, then tell your partner what you find irresistible about them.",level:1,category:"Flirt"},
+{title:"A kiss to remember",prompt:"Share a slow kiss for 20 seconds. Take your time and follow each other's cues.",level:1,category:"Kiss"},
+{title:"The compliment wager",prompt:"Each give three specific compliments. The winner chooses the next song for your private dance.",level:1,category:"Playful"},
+{title:"Neck-kiss dare",prompt:"If you both want to, give your partner a few gentle kisses along the side of their neck. Ask what they enjoy.",level:2,category:"Kiss"},
+{title:"Shoulder trail",prompt:"Give your partner a slow sequence of kisses across their shoulders and upper back, checking that the pace feels good.",level:2,category:"Affection"},
+{title:"Hands-only massage",prompt:"Give a two-minute hand or shoulder massage. Your partner gets to guide the pressure and pace.",level:2,category:"Touch"},
+{title:"Chest-kiss moment",prompt:"If welcome, place a few slow kisses on your partner's upper chest or collarbone. Let them guide you.",level:3,category:"Passion"},
+{title:"Choose the next kiss",prompt:"Ask your partner where they'd enjoy being kissed—forehead, cheek, neck, shoulder or chest—and share that kiss if it's a yes.",level:3,category:"Kiss"},
+{title:"A slow touch",prompt:"Trace gentle patterns over your partner's arms, back or waist. Ask them to say 'slower', 'more' or 'pause'.",level:3,category:"Touch"},
+{title:"Whisper your wish",prompt:"Whisper one affectionate thing you'd love to try together tonight. Your partner can say yes, suggest a change or pass.",level:3,category:"Whisper"},
+{title:"The yes-list",prompt:"Each name one kind of intimate affection you'd enjoy exploring—such as longer kisses, a back massage or more cuddling. Choose only what you both want.",level:4,category:"After Dark"},
+{title:"Your private scene",prompt:"Set a playful scene together: choose the music, lighting and one kind of affection you both agree to enjoy.",level:4,category:"Adventure"},
+{title:"Kiss-and-pause",prompt:"Take turns choosing a place for a kiss from your shared yes-list. Pause between each one and check in.",level:4,category:"Kiss"},
+{title:"Make the rules",prompt:"For the next two minutes, your partner chooses the pace and type of affectionate touch from options you both agreed are welcome.",level:4,category:"Choice"}
 ];
 const $=id=>document.getElementById(id);
 let level=Number(localStorage.getItem("ad_level")||1),turn=Number(localStorage.getItem("ad_turn")||0),done=Number(localStorage.getItem("ad_done")||0),passed=Number(localStorage.getItem("ad_passed")||0),current=null;
 let names=JSON.parse(localStorage.getItem("ad_names")||'["You","Your wife"]');
 let custom=JSON.parse(localStorage.getItem("ad_custom")||"[]");
+let position=Number(localStorage.getItem("ad_position")||0);
 const levelNames=["","Flirt","Temptation","Passion","After Dark"];
-function persist(){localStorage.setItem("ad_level",level);localStorage.setItem("ad_turn",turn);localStorage.setItem("ad_done",done);localStorage.setItem("ad_passed",passed);localStorage.setItem("ad_names",JSON.stringify(names));localStorage.setItem("ad_custom",JSON.stringify(custom));}
+function persist(){localStorage.setItem("ad_position",position);localStorage.setItem("ad_level",level);localStorage.setItem("ad_turn",turn);localStorage.setItem("ad_done",done);localStorage.setItem("ad_passed",passed);localStorage.setItem("ad_names",JSON.stringify(names));localStorage.setItem("ad_custom",JSON.stringify(custom));}
 function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),1900)}
 function render(){
+ document.querySelectorAll(".tile").forEach((t,i)=>t.classList.toggle("current",i===position));
  $("playerName").textContent=names[turn]||`Player ${turn+1}`;$("doneCount").textContent=done;$("levelLabel").textContent=levelNames[level].toUpperCase();
  document.querySelectorAll(".level").forEach(b=>b.classList.toggle("active",Number(b.dataset.level)===level));
 }
@@ -165,13 +175,19 @@ function showCard(c){
  $("actionArea").classList.remove("hidden");$("drawBtn")?.classList.add("hidden");
 }
 function placeholder(){
- current=null;$("challengeArea").innerHTML=`<div class="placeholder"><div class="flame">✦</div><h2>Ready for your next card?</h2><p>${escapeHtml(names[turn])}, draw a challenge when you're both ready.</p><button class="btn" id="drawBtn">DRAW A CHALLENGE</button></div>`;
- $("drawBtn").addEventListener("click",draw);$("actionArea").classList.add("hidden");
+ current=null;$("challengeArea").innerHTML=`<div class="placeholder"><div class="flame">✦</div><h2>Ready for your next card?</h2><p>${escapeHtml(names[turn])}, draw a challenge when you're both ready.</p><button class="btn" id="drawBtn">🎲 ROLL DICE & DRAW</button></div>`;
+ $("drawBtn").addEventListener("click",rollDice);$("actionArea").classList.add("hidden");
 }
 function draw(){
  let pool=[...builtIn,...custom].filter(c=>Number(c.level)<=level);
  if(!pool.length){toast("No cards in this stage yet.");return}
  let pick=pool[Math.floor(Math.random()*pool.length)];showCard(pick);
+}
+function rollDice(){
+ const die=$("die");die.classList.remove("rolling");void die.offsetWidth;die.classList.add("rolling");
+ const n=Math.floor(Math.random()*6)+1;position=(position+n)%12;persist();render();
+ $("boardHint").textContent=`You rolled ${n}! You landed on space ${position+1}. Draw your challenge.`;
+ setTimeout(()=>{die.textContent=["⚀","⚁","⚂","⚃","⚄","⚅"][n-1];die.classList.remove("rolling");draw()},560);
 }
 function next(pass){
  if(pass)passed++;else done++;
@@ -179,14 +195,15 @@ function next(pass){
  toast(pass?"Card passed. No pressure.":"Nice! Next player's turn.");
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-$("drawBtn").addEventListener("click",draw);
+$("drawBtn").addEventListener("click",rollDice);
+$("rollBtn").addEventListener("click",rollDice);
 $("passBtn").addEventListener("click",()=>next(true));
 $("doneBtn").addEventListener("click",()=>next(false));
 document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>{level=Number(b.dataset.level);persist();render();if(current)placeholder()}));
 $("settingsBtn").addEventListener("click",()=>{$("player1").value=names[0];$("player2").value=names[1];$("settingsModal").classList.remove("hidden")});
 $("closeSettings").addEventListener("click",()=>$("settingsModal").classList.add("hidden"));
 $("saveSettings").addEventListener("click",()=>{names=[$("player1").value.trim()||"Player 1",$("player2").value.trim()||"Player 2"];persist();render();$("settingsModal").classList.add("hidden");toast("Names saved on this iPhone.")});
-$("resetGame").addEventListener("click",()=>{turn=0;done=0;passed=0;persist();render();placeholder();$("settingsModal").classList.add("hidden");toast("Session reset.")});
+$("resetGame").addEventListener("click",()=>{turn=0;done=0;passed=0;position=0;persist();render();placeholder();$("settingsModal").classList.add("hidden");toast("Session reset.")});
 $("addCardBtn").addEventListener("click",()=>{
  const title=$("customTitle").value.trim(),prompt=$("customPrompt").value.trim(),lv=Number($("customLevel").value);
  if(!title||!prompt){toast("Add a title and challenge first.");return}
