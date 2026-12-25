@@ -1,0 +1,10 @@
+{
+  "name": "After Dark \u2014 A Private Game for Two",
+  "short_name": "After Dark",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090609",
+  "theme_color": "#10070b",
+  "description": "A private, turn-based couples game."
+}
