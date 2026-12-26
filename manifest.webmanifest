@@ -1,10 +1,1 @@
-{
-  "name": "After Dark \u2014 A Private Game for Two",
-  "short_name": "After Dark",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#090609",
-  "theme_color": "#10070b",
-  "description": "A private, turn-based couples game."
-}
+{"name":"After Dark — Couples Game","short_name":"After Dark","start_url":"./","display":"standalone","background_color":"#10030b","theme_color":"#10030b","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
